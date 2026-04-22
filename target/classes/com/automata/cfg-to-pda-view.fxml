@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.automata.controller.CFGToPDAController"
+      spacing="12" styleClass="tab-content">
+    <padding><Insets top="16" bottom="16" left="20" right="20"/></padding>
+
+    <!-- Description -->
+    <Label text="Convert any Context-Free Grammar to an equivalent Pushdown Automaton"
+           styleClass="section-title"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Left panel: Input -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="400">
+            <Label text="Grammar Rules" styleClass="field-label"/>
+            <Label text="Format: S -> aSb | ε  (one rule per line, uppercase = variable)"
+                   styleClass="hint-text"/>
+
+            <TextArea fx:id="grammarInput" promptText="S -> aSb | ε"
+                      prefRowCount="8" styleClass="code-area" VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Convert to PDA" onAction="#handleConvert" styleClass="primary-btn"/>
+                <Button text="Clear" onAction="#handleClear" styleClass="secondary-btn"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Examples:" styleClass="field-label"/>
+                <ComboBox fx:id="exampleCombo" promptText="Load example..." onAction="#handleLoadExample"/>
+            </HBox>
+
+            <!-- Error display -->
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+        </VBox>
+
+        <!-- Right panel: Output -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="500">
+            <Label text="Conversion Result" styleClass="field-label"/>
+            <TextArea fx:id="resultOutput" editable="false" prefRowCount="12"
+                      styleClass="code-area output-area" VBox.vgrow="ALWAYS"/>
+
+            <Label text="PDA State Diagram" styleClass="field-label"/>
+            <StackPane styleClass="canvas-container" prefHeight="200">
+                <Canvas fx:id="diagramCanvas" width="550" height="200"/>
+            </StackPane>
+        </VBox>
+    </HBox>
+</VBox>

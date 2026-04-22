@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.automata.controller.DFAController"
+      spacing="12" styleClass="tab-content">
+    <padding><Insets top="16" bottom="16" left="20" right="20"/></padding>
+
+    <!-- Description -->
+    <Label text="DFA over {0,1}: accepts strings where #1s is divisible by 3 and ends with 0"
+           styleClass="section-title"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Left panel: Input + Trace -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="450">
+            <!-- DFA Description -->
+            <Label text="Automaton Description" styleClass="field-label"/>
+            <TextArea fx:id="dfaDescription" editable="false" prefRowCount="6"
+                      styleClass="code-area output-area"/>
+
+            <!-- Input section -->
+            <Label text="Test String" styleClass="field-label"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="inputField" promptText="Enter a binary string (e.g., 1110)"
+                           styleClass="input-field" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="simulateBtn" text="Simulate" onAction="#handleSimulate" styleClass="primary-btn"/>
+                <Button text="Clear" onAction="#handleClear" styleClass="secondary-btn"/>
+            </HBox>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+
+            <!-- Result -->
+            <Label fx:id="resultLabel" styleClass="result-label" wrapText="true"
+                   managed="false" visible="false"/>
+
+            <!-- Trace -->
+            <Label text="Simulation Trace" styleClass="field-label"/>
+            <TextArea fx:id="traceOutput" editable="false" prefRowCount="8"
+                      styleClass="code-area output-area" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Right panel: Diagram -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="500">
+            <Label text="State Diagram" styleClass="field-label"/>
+            <StackPane styleClass="canvas-container" VBox.vgrow="ALWAYS">
+                <Canvas fx:id="diagramCanvas" width="600" height="480"/>
+            </StackPane>
+        </VBox>
+    </HBox>
+</VBox>

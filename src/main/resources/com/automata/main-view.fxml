@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.automata.controller.MainController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="750">
+
+    <!-- Top header -->
+    <top>
+        <VBox styleClass="header-bar" alignment="CENTER">
+            <padding><Insets top="14" bottom="14" left="20" right="20"/></padding>
+            <Label text="Automata &amp; Computability Toolkit" styleClass="app-title"/>
+            <Label text="CFG → PDA Converter  |  DFA Simulator  |  PDA Simulator" styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- Main content: TabPane -->
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <Tab text="CFG → PDA Converter">
+                <fx:include source="cfg-to-pda-view.fxml"/>
+            </Tab>
+            <Tab text="DFA Simulator">
+                <fx:include source="dfa-view.fxml"/>
+            </Tab>
+            <Tab text="PDA for aⁿbⁿ">
+                <fx:include source="pda-view.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <!-- Bottom status bar -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_RIGHT">
+            <padding><Insets top="6" bottom="6" left="16" right="16"/></padding>
+            <Label text="Automata Project — Java/JavaFX" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>
